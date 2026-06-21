@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "../../data/site";
+
+const updated = "21 June 2026";
+---
+
+<BaseLayout
+  theme="rpg"
+  title="RPG Your Life — Terms of Service"
+  description="The terms that govern your use of the RPG Your Life app."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">RPG Your Life</p>
+      <h1>Terms of Service</h1>
+      <p class="muted">Last updated: {updated}</p>
+
+      <div class="note">
+        <strong>Draft — pending legal review.</strong> Starter copy, not legal advice.
+        Please have these terms reviewed by a qualified professional before launch.
+      </div>
+
+      <h2>Acceptance</h2>
+      <p>
+        By using RPG Your Life (the "app"), provided by {site.author.name}, you agree to
+        these terms. If you don't agree, please don't use the app.
+      </p>
+
+      <h2>Alpha software</h2>
+      <p>
+        The app is currently offered as an <strong>alpha</strong>. It is provided "as is",
+        may contain bugs, and features may change or be removed. Availability and data are
+        not guaranteed during this phase.
+      </p>
+
+      <h2>Your account &amp; conduct</h2>
+      <p>
+        You're responsible for activity under your account and for using the app lawfully.
+        Don't misuse the service, attempt to disrupt it, or infringe others' rights.
+      </p>
+
+      <h2>Your content</h2>
+      <p>
+        You keep ownership of the content you create in the app. You grant us the limited
+        permission needed to store and display it back to you so the app can function.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The app, its branding and design are owned by {site.author.name} and protected by
+        applicable laws.
+      </p>
+
+      <h2>Disclaimer &amp; liability</h2>
+      <p>
+        To the maximum extent permitted by law, the app is provided without warranties,
+        and we are not liable for indirect or consequential damages arising from its use.
+        RPG Your Life is a motivational tool and is not a substitute for professional
+        medical, psychological, or financial advice.
+      </p>
+
+      <h2>Changes &amp; termination</h2>
+      <p>
+        We may update these terms or discontinue the app. Continued use after changes
+        means you accept the updated terms.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms? Email
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .note {
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0 2rem;
+    font-size: 0.95rem;
+  }
+</style>

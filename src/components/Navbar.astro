@@ -1,0 +1,140 @@
+---
+import { site } from "../data/site";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/rpg-your-life", label: "RPG Your Life" },
+  { href: "/gpts", label: "GPTs" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#contact", label: "Contact" },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href.replace(/#.*$/, ""));
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/">{site.title}</a>
+
+    <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="nav-menu" class="menu" aria-label="Main navigation">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={["menu-link", { active: l.href !== "/#contact" && isActive(l.href) }]}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const burger = document.querySelector(".burger");
+  const menu = document.getElementById("nav-menu");
+  burger?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(!!open));
+  });
+  menu?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      burger?.setAttribute("aria-expanded", "false");
+    }),
+  );
+</script>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--nav-bg) 96%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  .brand:hover {
+    text-decoration: none;
+    color: var(--color-primary);
+  }
+  .menu {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .menu-link {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-pill);
+    line-height: 1;
+  }
+  .menu-link:hover,
+  .menu-link.active {
+    color: #fff;
+    background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+    text-decoration: none;
+  }
+  .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 10px;
+  }
+  .burger span {
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 760px) {
+    .burger {
+      display: flex;
+    }
+    .menu {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--nav-bg);
+      padding: 0.5rem 1rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: none;
+    }
+    .menu.open {
+      display: flex;
+    }
+    .menu-link {
+      padding: 0.85rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+  }
+</style>

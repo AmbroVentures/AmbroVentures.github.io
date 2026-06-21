@@ -1,0 +1,32 @@
+---
+import { rpgAppUrl } from "../data/site";
+---
+
+<div class="store-badges">
+  <a class="btn btn-primary" href={rpgAppUrl} target="_blank" rel="noopener">
+    <i class="fas fa-rocket" aria-hidden="true"></i> Try the alpha
+  </a>
+  <span class="badge soon"><i class="fab fa-apple" aria-hidden="true"></i> iOS · coming soon</span>
+  <span class="badge soon"><i class="fab fa-google-play" aria-hidden="true"></i> Android · coming soon</span>
+</div>
+
+<style>
+  .store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .badge.soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: 1px dashed var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+</style>

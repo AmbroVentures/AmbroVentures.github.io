@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, rpgAppUrl } from "../data/site";
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero hero-bgimage" style="--hero-image:url(/assets/images/bg-adv.jpg)">
+    <div class="container hero-inner">
+      <h1>{site.title}</h1>
+      <p class="subtitle">{site.description}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/rpg-your-life">Discover RPG Your Life</a>
+        <a class="btn btn-ghost" href="/gpts">Explore our GPTs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we're building -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What we're building</p>
+      <h2>A few hobby projects, made with heart</h2>
+      <p class="lead">
+        Ambro Ventures is a creative playground for friends &amp; family. Here's what
+        we're working on right now.
+      </p>
+
+      <div class="grid grid-3" style="margin-top:2rem">
+        <article class="card feature">
+          <div class="card-body">
+            <span class="tag">New · Alpha</span>
+            <h3>RPG Your Life</h3>
+            <p>
+              A cross-platform app that turns self-improvement into a game — level up
+              real-life skills by completing quests and earning rewards.
+            </p>
+            <a class="btn btn-outline" href="/rpg-your-life">Learn more</a>
+          </div>
+        </article>
+
+        <article class="card feature">
+          <div class="card-body">
+            <span class="tag">AI</span>
+            <h3>Our GPTs</h3>
+            <p>
+              A growing lineup of custom GPTs for productivity, art, entertainment,
+              faith and consulting — available in the GPT Store.
+            </p>
+            <a class="btn btn-outline" href="/gpts">Browse GPTs</a>
+          </div>
+        </article>
+
+        <article class="card feature">
+          <div class="card-body">
+            <span class="tag">Sister ventures</span>
+            <h3>Sporti &amp; Masa Gym</h3>
+            <p>
+              Passion projects from the wider family — fitness and community ventures
+              we love to support.
+            </p>
+            <div class="links">
+              {site.ventures.map((v) => (
+                <a class="btn btn-outline" href={v.url} target="_blank" rel="noopener">{v.name}</a>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about">
+    <div class="container about-inner">
+      <img src={site.author.image} alt={site.author.name} width="140" height="140" />
+      <div>
+        <p class="eyebrow">About us</p>
+        <h2>{site.author.name}</h2>
+        <p>{site.author.about}</p>
+        <div class="cta-row" style="justify-content:flex-start">
+          <a class="btn btn-outline" href="/blog">Read the blog</a>
+          <a class="btn btn-outline" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact">
+    <div class="container" style="text-align:center">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Say hello</h2>
+      <p class="lead" style="margin-inline:auto">
+        Questions about us or our products? Reach out — we'd love to hear from you.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={site.supportGpt} target="_blank" rel="noopener">
+          <i class="fas fa-robot" aria-hidden="true"></i> Chat with Ambro
+        </a>
+        <a class="btn btn-outline" href={`mailto:${site.email}`}>
+          <i class="fas fa-envelope" aria-hidden="true"></i> {site.email}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .feature {
+    height: 100%;
+  }
+  .feature .links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .about {
+    background: var(--color-surface);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .about-inner img {
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 640px) {
+    .about-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      justify-items: center;
+    }
+  }
+</style>

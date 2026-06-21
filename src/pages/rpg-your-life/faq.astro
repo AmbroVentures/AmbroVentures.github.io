@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { rpgAppUrl } from "../../data/site";
+
+const faqs = [
+  {
+    q: "What is RPG Your Life?",
+    a: "It's a cross-platform app that gamifies self-improvement. You define real-life skills, turn your goals into quests, and earn EXP and rewards as you make progress.",
+  },
+  {
+    q: "Which platforms are supported?",
+    a: "A web version is available now as an alpha. Native iOS and Android apps are in the works and coming soon.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "The alpha is free to try. Pricing for the full release hasn't been finalised yet.",
+  },
+  {
+    q: "It's an alpha — what should I expect?",
+    a: "Things are still evolving: you may hit rough edges, and features can change between updates. Your feedback genuinely shapes where we take it.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "You can get started quickly, including as a guest. Creating an account lets your progress sync across devices.",
+  },
+  {
+    q: "How is my data handled?",
+    a: "See the RPG Your Life privacy policy for details on what we store and the services we use.",
+  },
+];
+---
+
+<BaseLayout
+  theme="rpg"
+  title="RPG Your Life — FAQ"
+  description="Frequently asked questions about RPG Your Life."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">RPG Your Life</p>
+      <h1>Frequently asked questions</h1>
+
+      <div class="faq-list">
+        {
+          faqs.map((item) => (
+            <details class="card">
+              <summary>{item.q}</summary>
+              <div class="answer">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <hr />
+      <p>
+        Still have questions?
+        <a href={rpgAppUrl} target="_blank" rel="noopener">Try the alpha</a> or
+        reach out via the <a href="/#contact">contact section</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-list {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+  }
+  details {
+    padding: 0;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    float: right;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+  details[open] summary::after {
+    content: "–";
+  }
+  .answer {
+    padding: 0 1.25rem 1.1rem;
+    color: var(--color-text-muted);
+  }
+  .answer p {
+    margin: 0;
+  }
+</style>

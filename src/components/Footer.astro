@@ -1,0 +1,123 @@
+---
+import { site } from "../data/site";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="footer-brand">
+        <img src={site.author.image} alt={site.author.name} width="48" height="48" />
+        <span>{site.author.name}</span>
+      </a>
+      <p class="footer-about">{site.author.about}</p>
+    </div>
+
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/rpg-your-life">RPG Your Life</a></li>
+        <li><a href="/gpts">Our GPTs</a></li>
+        {site.ventures.map((v) => (
+          <li><a href={v.url} target="_blank" rel="noopener">{v.name}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h4>Recent posts</h4>
+      <ul>
+        {posts.map((p) => (
+          <li><a href={`/blog/${p.data.slug}`}>{p.data.title}</a></li>
+        ))}
+        <li><a href="/rss.xml">Subscribe via RSS</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/imprint">Imprint</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-credits">
+    <span>&copy; {year} {site.author.name}. Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>.</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    padding-top: 3rem;
+  }
+  .footer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+  @media (max-width: 760px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 460px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .footer h4 {
+    color: #fff;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+  .footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .footer a {
+    color: var(--footer-text);
+  }
+  .footer a:hover {
+    color: var(--color-primary);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+  .footer-brand img {
+    border-radius: 50%;
+  }
+  .footer-about {
+    font-size: 0.92rem;
+    opacity: 0.85;
+    max-width: 34ch;
+  }
+  .footer-credits {
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+</style>

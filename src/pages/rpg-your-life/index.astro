@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StoreBadges from "../../components/StoreBadges.astro";
+import { rpgAppUrl } from "../../data/site";
+
+const features = [
+  {
+    icon: "fa-bolt",
+    title: "Level up real skills",
+    body: "Define the skills you care about — fitness, focus, creativity — and watch them level up with every bit of effort you put in.",
+  },
+  {
+    icon: "fa-scroll",
+    title: "Turn goals into quests",
+    body: "Break big ambitions into quests and daily activities. Completing them earns EXP toward the skills they belong to.",
+  },
+  {
+    icon: "fa-gift",
+    title: "Earn & claim rewards",
+    body: "Stay motivated with a reward system you control — spend what you earn on the things that keep you going.",
+  },
+  {
+    icon: "fa-chart-line",
+    title: "See your progress",
+    body: "Track EXP, levels and streaks across every skill, with stats that make your growth tangible.",
+  },
+];
+---
+
+<BaseLayout
+  theme="rpg"
+  title="RPG Your Life"
+  description="Turn self-improvement into a game. Level up real-life skills by completing quests and earning rewards. Now in alpha."
+  image="/assets/images/logo.png"
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="subtitle">Now in alpha</p>
+      <h1>Level up your life</h1>
+      <p class="lead" style="margin-inline:auto;color:rgba(255,255,255,0.85)">
+        RPG Your Life is a cross-platform app that turns self-improvement into a game.
+        Complete quests, earn EXP, and watch your real-life skills level up.
+      </p>
+      <div class="cta-row" style="flex-direction:column;align-items:center">
+        <StoreBadges />
+      </div>
+      <p class="fineprint">Available now as a web alpha · iOS &amp; Android coming soon</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2>Your life, as an RPG</h2>
+      <div class="grid grid-2" style="margin-top:2rem">
+        {
+          features.map((f) => (
+            <article class="card">
+              <div class="card-body">
+                <div class="ficon"><i class={`fas ${f.icon}`} aria-hidden="true" /></div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-band">
+    <div class="container" style="text-align:center">
+      <h2>Ready to start your adventure?</h2>
+      <p class="lead" style="margin-inline:auto">
+        Jump into the alpha right in your browser — no install required.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={rpgAppUrl} target="_blank" rel="noopener">
+          <i class="fas fa-rocket" aria-hidden="true"></i> Try the alpha
+        </a>
+        <a class="btn btn-outline" href="/rpg-your-life/faq">Read the FAQ</a>
+      </div>
+      <p class="fineprint">
+        <a href="/rpg-your-life/privacy">Privacy</a> ·
+        <a href="/rpg-your-life/terms">Terms</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ficon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.85rem;
+  }
+  .card p {
+    color: var(--color-text-muted);
+  }
+  .fineprint {
+    margin-top: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+  .cta-band {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+</style>

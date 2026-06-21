@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const updated = "21 June 2026";
+---
+
+<BaseLayout title="Privacy" description="Privacy notice for the ambro.ventures website.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy notice</h1>
+      <p class="muted">Last updated: {updated}</p>
+
+      <div class="note">
+        <strong>Draft — pending review.</strong> This describes the website's data
+        practices. It is not legal advice. The <a href="/rpg-your-life/privacy">RPG Your
+        Life app</a> has its own, separate privacy policy.
+      </div>
+
+      <h2>The short version</h2>
+      <p>
+        This website (<a href={site.url}>ambro.ventures</a>) is a static marketing site.
+        We <strong>do not run analytics, set tracking cookies, or collect personal data</strong>
+        through it.
+      </p>
+
+      <h2>Hosting logs</h2>
+      <p>
+        The site is served by our hosting provider (a content delivery network), which may
+        process standard technical request data such as IP addresses and user-agent strings
+        for security and to deliver the site. This is ordinary server logging, not used to
+        profile you.
+      </p>
+
+      <h2>Links to other services</h2>
+      <p>
+        Pages may link to third parties (for example the GPT Store or the RPG Your Life
+        app). Those services have their own privacy policies, which apply when you visit
+        them.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Privacy questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .muted {
+    color: var(--color-text-muted);
+  }
+  .note {
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0 2rem;
+    font-size: 0.95rem;
+  }
+</style>
