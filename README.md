@@ -37,7 +37,7 @@ npm run preview  # preview the production build
 ## Deploy (Cloudflare Pages)
 
 1. Create a Cloudflare Pages project and connect this repo.
-2. Build command `npm run build`, output directory `dist`, production branch `master`.
+2. Build command `npm run build`, output directory `dist`, production branch `main`.
 3. Add the custom domains `ambro.ventures` and `www.ambro.ventures`.
 4. Keep the `rpg-your-life.ambro.ventures` DNS record pointing at the Expo web build (it
    is a separate deployment from this site).
