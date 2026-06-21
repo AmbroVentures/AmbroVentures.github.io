@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Imprint" description="Legal notice for ambro.ventures.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Imprint</h1>
+
+      <div class="note">
+        <strong>Draft — pending review.</strong> Placeholder legal notice. Replace the
+        bracketed details with your registered information before launch; this is not
+        legal advice.
+      </div>
+
+      <h2>Responsible for this website</h2>
+      <p>
+        {site.author.name}<br />
+        [Street address]<br />
+        [Postal code, City]<br />
+        [Country]
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        Web: <a href={site.url}>{site.url}</a>
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>
+        Content on this site is provided with care but without guarantee of accuracy or
+        completeness. External links point to third-party sites for whose content we are
+        not responsible.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .note {
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0 2rem;
+    font-size: 0.95rem;
+  }
+</style>

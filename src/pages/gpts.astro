@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GptCard from "../components/GptCard.astro";
+import { gptGroups } from "../data/gpts";
+---
+
+<BaseLayout
+  title="GPTs"
+  description="Our lineup of custom GPTs for productivity, art, entertainment, faith and consulting — available in the GPT Store."
+>
+  <section class="hero" style="--hero-image:none">
+    <div class="container hero-inner" style="padding-block:4rem">
+      <h1>Our GPTs</h1>
+      <p class="subtitle">Custom assistants, built with heart</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {
+        gptGroups.map((group) => (
+          <div class="group">
+            <h2>{group.category}</h2>
+            {group.blurb && <p class="lead">{group.blurb}</p>}
+            <div class="grid grid-3" style="margin-top:1.25rem">
+              {group.items.map((gpt) => (
+                <GptCard gpt={gpt} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .group + .group {
+    margin-top: 3rem;
+  }
+</style>

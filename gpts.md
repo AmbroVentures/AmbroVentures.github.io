@@ -1,5 +1,0 @@
----
-layout: gpts
-title: GPTs
----
-

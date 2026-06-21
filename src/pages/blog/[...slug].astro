@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateLabel = post.data.pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.heroImage}
+>
+  <article>
+    {
+      post.data.heroImage && (
+        <div class="post-hero" style={`background-image:url(${post.data.heroImage})`}>
+          <div class="post-hero-overlay">
+            <div class="container">
+              <h1>{post.data.title}</h1>
+              <p class="post-meta">
+                {dateLabel}
+                {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+              </p>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="section">
+      <div class="container prose">
+        {post.data.description && <p class="lead">{post.data.description}</p>}
+        <Content />
+        <hr />
+        <a class="btn btn-outline" href="/blog">← Back to the blog</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-hero {
+    background-size: cover;
+    background-position: center;
+    background-color: var(--color-ink);
+  }
+  .post-hero-overlay {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(1, 22, 51, 0.45));
+    padding-block: clamp(4rem, 12vh, 7rem);
+    color: #fff;
+  }
+  .post-hero-overlay h1 {
+    color: #fff;
+  }
+  .post-meta {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+  }
+</style>
